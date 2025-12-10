@@ -1,0 +1,68 @@
+version: "2"
+
+name: "airtable-data-export-to-devrev"
+description: "Exporting Airtable data into DevRev"
+
+service_account:
+  display_name: "Airtable data exporter"
+
+inputs:
+  organization:
+    - name: airtablebaseid
+      description: "Enter Airtable Base Id"
+      field_type: text
+      is_required: true
+      default_value: ""
+      ui:
+        display_name: "Airtable Base Id"
+
+    - name: airtabletableid
+      description: "Enter AIRTABLE TABLE ID"
+      field_type: text
+      is_required: true
+      default_value: ""
+      ui:
+        display_name: "AIRTABLE TABLE ID"
+
+    - name: airtabletoken
+      description: "Enter AIRTABLE TOKEN"
+      field_type: text
+      is_required: true
+      default_value: ""
+      ui:
+        display_name: "AIRTABLE TOKEN"
+
+    - name: airtablecontacttableid
+      description: "Enter AIRTABLE Contact Table TOKEN"
+      field_type: text
+      is_required: true
+      default_value: ""
+      ui:
+        display_name: "AIRTABLE Contact Table TOKEN"
+
+# Event source: triggers the function periodically
+event_sources:
+  organization:
+    - name: airtable-timer-event
+      display_name: "Airtable Timer Event Source"
+      description: "Triggers the automation periodically to fetch data"
+      type: timer-events
+      config:
+        # Executes every 15 minutes — adjust as needed
+        cron: "*/01 * * * *"
+        metadata:
+          event_key: airtable_fetch_event
+
+# Functions: only index.ts will contain this function
+functions:
+  - name: on_work_creation
+    description: "Fetches records from Airtable and syncs into DevRev"
+
+# Automation: connects the timer event to the function
+automations:
+  - name: airtable_auto_sync
+    description: "Automation that triggers Airtable data sync periodically"
+    source: airtable-timer-event
+    event_types:
+      - timer.tick
+    function: on_work_creation
