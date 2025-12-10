@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # DevRev CLI
 
 This repo provides the latest CLI release from DevRev. It is a tool that simplifies working
@@ -109,3 +110,6 @@ DevRev CLI is proprietary software and is not open source. You may use it for yo
 ## Support
 
 If you have any issues or questions about DevRev CLI, please contact our support team at [https://devrev.ai](https://devrev.ai)
+=======
+# googlesheetsnapin
+>>>>>>> 0f908efefe6eb89f91c9c0f4e537a83e004f6341
