@@ -48,8 +48,8 @@ event_sources:
       description: "Triggers the automation periodically to fetch data"
       type: timer-events
       config:
-        # Executes every 15 minutes — adjust as needed
-        cron: "*/01 * * * *"
+        # Executes every 01 minutes — adjust as needed
+        cron: "*/01 * * * *" 
         metadata:
           event_key: airtable_fetch_event
 
